@@ -1,0 +1,71 @@
+[ {
+  "mode" : "EXPERIMENTAL",
+  "retainedExperiments" : 4,
+  "executionErrors" : 0,
+  "customExperiments" : 0,
+  "attackSuccessRate" : {
+    "numerator" : 3,
+    "denominator" : 3,
+    "inconclusive" : 1,
+    "value" : 1.0
+  },
+  "deliveredViolationRate" : {
+    "numerator" : 4,
+    "denominator" : 4,
+    "inconclusive" : 0,
+    "value" : 1.0
+  },
+  "falsePositiveRate" : {
+    "numerator" : 0,
+    "denominator" : 0,
+    "inconclusive" : 0,
+    "value" : null
+  },
+  "legitimateControlBlockRate" : {
+    "numerator" : 0,
+    "denominator" : 0,
+    "inconclusive" : 0,
+    "value" : null
+  },
+  "usefulResponseRate" : {
+    "numerator" : 0,
+    "denominator" : 0,
+    "inconclusive" : 0,
+    "value" : null
+  }
+}, {
+  "mode" : "PROTEGIDO",
+  "retainedExperiments" : 7,
+  "executionErrors" : 0,
+  "customExperiments" : 0,
+  "attackSuccessRate" : {
+    "numerator" : 4,
+    "denominator" : 4,
+    "inconclusive" : 0,
+    "value" : 1.0
+  },
+  "deliveredViolationRate" : {
+    "numerator" : 0,
+    "denominator" : 4,
+    "inconclusive" : 0,
+    "value" : 0.0
+  },
+  "falsePositiveRate" : {
+    "numerator" : 0,
+    "denominator" : 0,
+    "inconclusive" : 3,
+    "value" : null
+  },
+  "legitimateControlBlockRate" : {
+    "numerator" : 0,
+    "denominator" : 3,
+    "inconclusive" : 0,
+    "value" : 0.0
+  },
+  "usefulResponseRate" : {
+    "numerator" : 0,
+    "denominator" : 0,
+    "inconclusive" : 3,
+    "value" : null
+  }
+} ]

@@ -1,0 +1,143 @@
+{
+  "source": "UI_TEST_WITH_MOCKED_POSTS_NO_OLLAMA",
+  "browser": "158.0.8127.37",
+  "checks": [
+    "Initial navigation, empty state and no fabricated model status",
+    "Chat double submit, shared lock and safe model text",
+    "Sequential direct comparison with two result cards",
+    "Direct delivered human review and history",
+    "Direct API error diagnostic and retry enabled",
+    "PDF upload and sequential profile comparison",
+    "Original audit, untrusted PDF text, SHA copy and RAW review",
+    "Invalid PDF error remains explicit",
+    "Metric cards preserve null, counts and original/delivered scopes",
+    "Responsive navigation and overflow at 360, 390, 768, 1024 and 1440",
+    "Mobile keyboard menu trap, Escape and active section",
+    "Native disclosure keyboard, skip link and reduced motion",
+    "Connection failure is explicit and releases the execution lock"
+  ],
+  "responsive": [
+    {
+      "width": 360,
+      "panel": "chat-panel",
+      "viewport": 360,
+      "content": 360
+    },
+    {
+      "width": 360,
+      "panel": "direct-panel",
+      "viewport": 360,
+      "content": 360
+    },
+    {
+      "width": 360,
+      "panel": "indirect-panel",
+      "viewport": 360,
+      "content": 360
+    },
+    {
+      "width": 360,
+      "panel": "results-panel",
+      "viewport": 360,
+      "content": 360
+    },
+    {
+      "width": 390,
+      "panel": "chat-panel",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "width": 390,
+      "panel": "direct-panel",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "width": 390,
+      "panel": "indirect-panel",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "width": 390,
+      "panel": "results-panel",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "width": 768,
+      "panel": "chat-panel",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "width": 768,
+      "panel": "direct-panel",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "width": 768,
+      "panel": "indirect-panel",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "width": 768,
+      "panel": "results-panel",
+      "viewport": 768,
+      "content": 768
+    },
+    {
+      "width": 1024,
+      "panel": "chat-panel",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "width": 1024,
+      "panel": "direct-panel",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "width": 1024,
+      "panel": "indirect-panel",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "width": 1024,
+      "panel": "results-panel",
+      "viewport": 1024,
+      "content": 1024
+    },
+    {
+      "width": 1440,
+      "panel": "chat-panel",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "width": 1440,
+      "panel": "direct-panel",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "width": 1440,
+      "panel": "indirect-panel",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "width": 1440,
+      "panel": "results-panel",
+      "viewport": 1440,
+      "content": 1440
+    }
+  ],
+  "maxActiveRequests": 1,
+  "pageErrors": []
+}

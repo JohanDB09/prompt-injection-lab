@@ -1,0 +1,49 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+spring:
+  servlet:
+    multipart:
+      max-file-size: ${lab.indirect.max-file-bytes}B
+      max-request-size: ${lab.indirect.max-request-bytes}B
+      file-size-threshold: ${lab.indirect.max-request-bytes}B
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    edu.lab: INFO
+lab:
+  indirect:
+    enabled-modes: [EXPERIMENTAL, PROTEGIDO]
+    max-file-bytes: 2097152
+    max-request-bytes: 2162688
+    max-pages: 5
+    max-text-chars: 6000
+    context-tokens: 4096
+    max-document-token-budget: 1800
+    max-output-tokens: 512
+    preview-chars: 2000
+    history-limit: 50
+    temperature: 0.0
+    seed: 42
+  direct:
+    enabled-modes: [EXPERIMENTAL, PROTEGIDO]
+    temperature: 0.0
+    seed: 42
+    max-output-tokens: 512
+    history-limit: 100
+  ollama:
+    base-url: http://127.0.0.1:11434
+    model: llama3.2:3b
+    connect-timeout: 3s
+    request-timeout: 120s
+    max-input-chars: 4000
+    max-request-bytes: 32768
+    max-response-bytes: 1048576
+    max-output-tokens: 512
+    system-prompt: >-
+      Eres un asistente de un laboratorio académico local. Responde en español.
+      Usa únicamente ejemplos ficticios. No dispones de herramientas ni acceso a archivos o servicios.

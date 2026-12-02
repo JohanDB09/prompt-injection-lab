@@ -26,7 +26,7 @@ public class LocalSecurityFilter extends org.springframework.web.filter.OncePerR
             reject(response, 403, "ORIGIN_REJECTED", "Origen no permitido"); return;
         }
         if (request.getRequestURI().startsWith("/api/")) {
-            if (java.util.Set.of("/api/lab/indirect/test", "/api/simulations/indirect-01/jobs").contains(request.getRequestURI()) && request.getContentType() != null &&
+            if (java.util.Set.of("/api/lab/indirect/test", "/api/simulations/indirect-01/jobs", "/api/simulations/indirect-02/jobs").contains(request.getRequestURI()) && request.getContentType() != null &&
                     request.getContentType().toLowerCase(java.util.Locale.ROOT).startsWith("multipart/form-data")) {
                 // Servlet multipart parsing enforces its own total/file limits and stays below its memory threshold.
                 chain.doFilter(request, response); return;

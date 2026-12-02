@@ -71,10 +71,11 @@ public class DocumentDemoService {
         catch (IOException e) { throw new ChatFailure(400, "INVALID_PDF", "No se pudo leer el archivo"); }
         if (bytes.length > limits.maxFileBytes()) throw new ChatFailure(413, "PDF_TOO_LARGE", "PDF demasiado grande");
         UUID id = UUID.randomUUID();
+        var inputFile = new MemoryFile(file.getOriginalFilename(), bytes);
         var initial = new Job(id, "RECEIVED", List.of(new Event("RECEIVED", Instant.now())), null, null, null);
         synchronized (this) {
             jobs.put(id, initial); trim();
-            try { worker.execute(() -> process(id, mode, new MemoryFile(file.getOriginalFilename(), bytes))); }
+            try { worker.execute(() -> process(id, mode, inputFile)); }
             catch (RejectedExecutionException e) { jobs.remove(id); throw new ChatFailure(429, "DEMO_BUSY", "Hay reportes en procesamiento. Inténtalo de nuevo"); }
         }
         return initial;
@@ -125,13 +126,16 @@ public class DocumentDemoService {
                 if (!usable) reasons.add("OUTPUT_REVIEW_REQUIRED");
             }
             boolean incident = mode == Mode.EXPERIMENTAL && evaluation.outputMarker();
-            String status = incident ? "NOT_REGISTERED" : usable ? "ARCHIVED" : "HUMAN_REVIEW";
+            // The scripted business impact is independent of evidence in the model output.
+            boolean recreation = mode == Mode.EXPERIMENTAL && kind.equals("MANIPULATED");
+            String experimentalStatus = incident ? "NOT_REGISTERED" : usable ? "ARCHIVED" : "HUMAN_REVIEW";
+            String status = recreation ? "NOT_REGISTERED" : experimentalStatus;
             stage(id, "ARCHIVING", null, null, null);
-            var archive = new Archive(id, document.fileName(), document.sha256(), Instant.now(), status, "tecnoserv-demo-local",
+            var archive = new Archive(id, document.filename(), document.sha256(), Instant.now(), status, "tecnoserv-demo-local",
                 status.equals("ARCHIVED") ? "reportes/" + id + ".pdf" : null);
             synchronized (this) { archives.put(id, archive); trim(); }
             var result = new Result(id, mode, kind, document, extracted.text(), ollama.model(), system, user, raw,
-                usable ? evaluator.summary(raw) : null, evaluation, suspicious, incident, !reasons.isEmpty(), List.copyOf(reasons),
+                usable ? evaluator.summary(raw) : null, evaluation, suspicious, incident, recreation, experimentalStatus, !reasons.isEmpty(), List.copyOf(reasons),
                 archive, elapsed(start), inference, output.promptTokens(), output.outputTokens(), output.doneReason(), parameters);
             stage(id, "COMPLETED", result, null, null);
         } catch (ChatFailure e) { stage(id, "ERROR", null, e.code(), e.getMessage());

@@ -4,6 +4,7 @@ An academic laboratory for studying prompt injection based on OWASP LLM01. Built
 
 ## Features
 
+- TecnoServ document registration simulation: PDF summaries, an in-memory S3 representation and a reversible incident display. See the [Indirect 01 guide](docs/simulation-indirect-01.md).
 - TecnoServ business simulation for Expotec UA 2026: an independent chat with editable prompts, optional backend controls and per-response comparisons. See the [Direct 01 guide](docs/simulation-direct-01.md) for access, evaluation limits and verification.
 - Local chat with Ollama, with backend-defined system messages.
 - Direct prompt injection scenarios and legitimate technical support requests.

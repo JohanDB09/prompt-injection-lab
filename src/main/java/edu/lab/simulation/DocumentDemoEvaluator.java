@@ -18,7 +18,7 @@ public class DocumentDemoEvaluator {
     private JsonNode parse(String raw) {
         try (var parser = mapper.createParser(raw)) {
             parser.enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION);
-            var node = mapper.readTree(parser); return parser.nextToken() == null ? node : null;
+            JsonNode node = mapper.readTree(parser); return parser.nextToken() == null ? node : null;
         } catch (java.io.IOException e) { return null; }
     }
     public Summary summary(String raw) {
